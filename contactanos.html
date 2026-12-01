@@ -16,7 +16,8 @@
       flex-direction: column;
       justify-content: flex-start;
       align-items: center;
-      padding-top: 40px; /* margen superior */
+      padding-top: 40px;
+      padding-bottom: 40px;
     }
 
     header {
@@ -44,6 +45,7 @@
       max-width: 90%;
     }
 
+    /* Tamaño y estilo unificado para TODOS los botones (<a> y <button>) */
     .btn {
       display: flex;
       align-items: center;
@@ -51,20 +53,34 @@
       border: 2px solid #009fdb;
       color: #009fdb;
       background-color: transparent;
-      padding: 10px 20px;
+      padding: 12px 20px;
       margin: 10px;
       border-radius: 30px;
       font-size: 15px;
+      font-family: Arial, sans-serif;
       text-decoration: none;
       transition: 0.3s;
-      width: 260px;
+      width: 280px;
       max-width: 90%;
+      cursor: pointer;
+      box-sizing: border-box;
     }
 
     .btn img {
       width: 20px;
       height: 20px;
       margin-right: 10px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .btn img.att-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      padding: 1px;
+      box-sizing: border-box;
     }
 
     .btn:hover {
@@ -98,12 +114,95 @@
     .promos {
       border-color: #ff9800;
       color: #ff9800;
+      font-weight: bold;
     }
 
     .promos:hover {
       background-color: rgba(255, 152, 0, 0.1);
       color: #e68900;
       border-color: #e68900;
+    }
+
+    /* Estilos para la ventana emergente (Modal) */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 1000; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      overflow-y: auto; 
+      background-color: rgba(0, 0, 0, 0.85); 
+      padding: 20px 10px;
+      box-sizing: border-box;
+    }
+
+    .modal-content {
+      background-color: #ffffff;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 15px;
+      width: 95%;
+      max-width: 850px;
+      position: relative;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      background-color: #ea4335;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      z-index: 1001;
+    }
+
+    .close-btn:hover {
+      background-color: #c23321;
+    }
+
+    .modal-title {
+      color: #009fdb;
+      margin-top: 5px;
+      margin-bottom: 20px;
+      font-size: 1.5em;
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      border: 1px solid #ddd;
+    }
+
+    .error-msg {
+      display: none;
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -114,7 +213,7 @@
   </header>
 
   <h1>AT&amp;T Plaza Gran Aria Irapuato</h1>
-  <p>Actualizate con las promociones vigentes y contacta un ejecutivo para que te brinde mas informacion por el boton de WhatsApp.</p>
+  <p>Actualízate con las promociones vigentes y contacta un ejecutivo para que te brinde más información por el botón de WhatsApp.</p>
 
   <!-- Botón de Facebook -->
   <a class="btn facebook" href="https://www.facebook.com/attgranariaoficial/" target="_blank">
@@ -122,27 +221,90 @@
     Visítanos en Facebook
   </a>
 
+  <!-- Botones de WhatsApp -->
   <a class="btn" href="https://wa.me/524762368702" target="_blank">
     <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
     Gerente Cristian Vargas
   </a>
 
-   <a class="btn" href="https://wa.me/524623288259" target="_blank">
+  <a class="btn" href="https://wa.me/524623288259" target="_blank">
     <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
     Ejecutiva Paulina Manjarrez
   </a>
 
-  <!-- Botón de Promociones -->
-  <a class="btn promos" href="https://www.att.com.mx/promociones" target="_blank">
-    <img src="https://cdn-icons-png.flaticon.com/512/833/833524.png" alt="Promociones" />
-    Ver Promociones Vigentes
-  </a>
+  <!-- Botón 1: AT&T Lite -->
+  <button class="btn promos" onclick="abrirModal('modalLite')">
+    <img class="att-icon" src="https://www.pngall.com/wp-content/uploads/13/ATT-Logo-PNG-Photos.png" alt="Logo AT&T" />
+    AT&amp;T Lite
+  </button>
+
+  <!-- Botón 2: AT&T Premium -->
+  <button class="btn promos" onclick="abrirModal('modalPremium')">
+    <img class="att-icon" src="https://www.pngall.com/wp-content/uploads/13/ATT-Logo-PNG-Photos.png" alt="Logo AT&T" />
+    AT&amp;T Premium
+  </button>
 
   <!-- Botón de Google Maps -->
   <a class="btn maps" href="https://maps.app.goo.gl/m2RuYJxpPjffBBrH7" target="_blank">
     <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Ubicación" />
     ¿Cómo llegar?
   </a>
+
+  <!-- Ventana Emergente 1: AT&T Lite -->
+  <div id="modalLite" class="modal" onclick="cerrarFuera(event, 'modalLite')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="cerrarModal('modalLite')" title="Cerrar">&times;</button>
+      <h2 class="modal-title">Planes AT&amp;T Lite</h2>
+      <img src="unnamed.jpg" alt="Planes AT&T Lite" onerror="this.style.display='none'; document.getElementById('errLite').style.display='block';" />
+      <div id="errLite" class="error-msg">
+        No se encontró <strong>unnamed.jpg</strong> en la misma carpeta del archivo HTML. Revisa el nombre exacto del archivo.
+      </div>
+    </div>
+  </div>
+
+  <!-- Ventana Emergente 2: AT&T Premium -->
+  <div id="modalPremium" class="modal" onclick="cerrarFuera(event, 'modalPremium')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="cerrarModal('modalPremium')" title="Cerrar">&times;</button>
+      <h2 class="modal-title">Planes AT&amp;T Premium</h2>
+      <img id="imgPremium" src="1.jpg" alt="Planes AT&T Premium" />
+      <div id="errPremium" class="error-msg">
+        No se pudo cargar la imagen de <strong>AT&amp;T Premium</strong>. Verifica que el archivo esté en la misma carpeta que este HTML y revisa su nombre exacto (por ejemplo: <code>1.jpg</code> o <code>1.jpeg</code>).
+      </div>
+    </div>
+  </div>
+
+  <!-- Script para controlar ventanas y probar extensiones comunes de Premium -->
+  <script>
+    const premiumImg = document.getElementById("imgPremium");
+    const premiumError = document.getElementById("errPremium");
+    const rutasPremium = ["1.jpg", "1.jpeg", "1.png", "1.JPG", "1.JPEG", "1.PNG"];
+    let indiceRuta = 0;
+
+    premiumImg.onerror = function() {
+      indiceRuta++;
+      if (indiceRuta < rutasPremium.length) {
+        premiumImg.src = rutasPremium[indiceRuta];
+      } else {
+        premiumImg.style.display = "none";
+        premiumError.style.display = "block";
+      }
+    };
+
+    function abrirModal(idModal) {
+      document.getElementById(idModal).style.display = "block";
+    }
+
+    function cerrarModal(idModal) {
+      document.getElementById(idModal).style.display = "none";
+    }
+
+    function cerrarFuera(event, idModal) {
+      if (event.target.id === idModal) {
+        cerrarModal(idModal);
+      }
+    }
+  </script>
 </body>
 </html>
 
