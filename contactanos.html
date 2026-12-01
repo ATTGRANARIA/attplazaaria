@@ -45,7 +45,7 @@
       max-width: 90%;
     }
 
-    /* Botones unificados */
+    /* Tamaño y estilo unificado para TODOS los botones (<a> y <button>) */
     .btn {
       display: flex;
       align-items: center;
@@ -123,7 +123,7 @@
       border-color: #e68900;
     }
 
-    /* Ventana emergente (Modal) */
+    /* Estilos para la ventana emergente (Modal) */
     .modal {
       display: none; 
       position: fixed; 
@@ -134,24 +134,24 @@
       height: 100%; 
       overflow-y: auto; 
       background-color: rgba(0, 0, 0, 0.85); 
-      padding: 15px 10px;
+      padding: 20px 10px;
       box-sizing: border-box;
     }
 
     .modal-content {
       background-color: #ffffff;
-      margin: 15px auto;
+      margin: 20px auto;
       padding: 20px;
       border-radius: 15px;
-      width: 96%;
-      max-width: 980px;
+      width: 95%;
+      max-width: 850px;
       position: relative;
       box-shadow: 0 5px 25px rgba(0,0,0,0.5);
-      animation: fadeIn 0.25s ease;
+      animation: fadeIn 0.3s ease;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.96); }
+      from { opacity: 0; transform: scale(0.95); }
       to { opacity: 1; transform: scale(1); }
     }
 
@@ -163,9 +163,9 @@
       color: white;
       border: none;
       border-radius: 50%;
-      width: 36px;
-      height: 36px;
-      font-size: 22px;
+      width: 35px;
+      height: 35px;
+      font-size: 20px;
       font-weight: bold;
       cursor: pointer;
       display: flex;
@@ -179,143 +179,138 @@
       background-color: #c23321;
     }
 
-    /* Diseño de Tarjetas de Planes (100% autocontenido) */
-    .promo-header-lite {
-      color: #e20074;
-      font-size: 2em;
-      font-weight: 900;
-      margin: 5px 0 2px;
-    }
-
-    .promo-header-premium {
+    .modal-title {
       color: #009fdb;
-      font-size: 2em;
-      font-weight: 900;
-      margin: 5px 0 2px;
-    }
-
-    .promo-sub {
-      color: #333;
-      font-size: 1.05em;
+      margin-top: 5px;
       margin-bottom: 20px;
+      font-size: 1.5em;
     }
 
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 12px;
-      margin-bottom: 15px;
-    }
-
-    .plan-card {
-      border: 1px solid #ddd;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .plan-top {
-      color: #fff;
-      padding: 10px 6px;
-      font-weight: bold;
-    }
-
-    .lite-bg { background: #e20074; }
-    .azul1-bg { background: #009fdb; }
-    .azul2-bg { background: #0077b6; }
-    .azul3-bg { background: #004e89; }
-    .plata-bg { background: #7f8c8d; }
-    .oro-bg { background: #c59b27; }
-    .black-bg { background: #1c1c1c; }
-    .platino-bg { background: #95a5a6; }
-    .platinoplus-bg { background: #5d6d7e; }
-    .titanio-bg { background: #4d5656; }
-    .ilimitado-bg { background: #85929e; }
-
-    .plan-name {
-      font-size: 0.82em;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .plan-price {
-      font-size: 1.6em;
-      font-weight: 900;
-      margin-top: 4px;
-    }
-
-    .plan-body {
-      padding: 12px 8px;
-      color: #222;
-      font-size: 0.85em;
-    }
-
-    .plan-gb {
-      font-size: 1.75em;
-      font-weight: 900;
-      color: #2c3e50;
-      margin: 4px 0;
-    }
-
-    .plan-detail {
-      border-top: 1px solid #eee;
-      padding-top: 8px;
-      margin-top: 8px;
-      font-size: 0.82em;
-      color: #444;
-    }
-
-    .plan-addon {
-      padding: 7px;
-      font-size: 0.78em;
-      font-weight: bold;
-      color: #fff;
-    }
-
-    /* Zona para pegar imagen con Ctrl+V si deseas mostrar una foto personalizada */
-    .custom-img-container img {
-      max-width: 100%;
+    .modal-content img {
+      width: 100%;
+      height: auto;
       border-radius: 10px;
-      margin-bottom: 10px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      border: 1px solid #ddd;
     }
 
-    .paste-bar {
-      margin-top: 15px;
-      padding-top: 12px;
-      border-top: 1px dashed #ccc;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      align-items: center;
+    .info-note {
+      background-color: #eef7fc;
+      color: #005580;
+      border: 1px solid #b8e0f5;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 12px;
       font-size: 13px;
-      color: #555;
-    }
-
-    .mini-btn {
-      background: #009fdb;
-      color: #fff;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 12px;
-    }
-
-    .mini-btn.danger {
-      background: #ea4335;
     }
   </style>
 </head>
 <body>
+  <!-- Encabezado con foto de tienda AT&T -->
   <header>
     <img src="https://www.pngall.com/wp-content/uploads/13/ATT-Logo-PNG-Photos.png" alt="AT&T Logo" />
   </header>
 
   <h1>AT&amp;T Plaza Gran Aria Irapuato</h1>
-  <p>Actualíz
+  <p>Actualízate con las promociones vigentes y contacta un ejecutivo para que te brinde más información por el botón de WhatsApp.</p>
+
+  <!-- Botón de Facebook -->
+  <a class="btn facebook" href="https://www.facebook.com/attgranariaoficial/" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" />
+    Visítanos en Facebook
+  </a>
+
+  <!-- Botones de WhatsApp -->
+  <a class="btn" href="https://wa.me/524762368702" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+    Gerente Cristian Vargas
+  </a>
+
+  <a class="btn" href="https://wa.me/524623288259" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+    Ejecutiva Paulina Manjarrez
+  </a>
+
+
+  <!-- Botón de Google Maps -->
+  <a class="btn maps" href="https://maps.app.goo.gl/m2RuYJxpPjffBBrH7" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Ubicación" />
+    ¿Cómo llegar?
+  </a>
+
+  <!-- Ventana Emergente 1: AT&T Lite -->
+  <div id="modalLite" class="modal" onclick="cerrarFuera(event, 'modalLite')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="cerrarModal('modalLite')" title="Cerrar">&times;</button>
+      <h2 class="modal-title">Planes AT&amp;T Lite</h2>
+      <img id="imgLite" src="unnamed.jpg" alt="Planes AT&T Lite" />
+      <div id="noteLite" class="info-note" style="display:none;">
+        Sube tu imagen <strong>unnamed.jpg</strong> a la misma carpeta del repositorio en GitHub para mostrar la fotografía original.
+      </div>
+    </div>
+  </div>
+
+  <!-- Ventana Emergente 2: AT&T Premium -->
+  <div id="modalPremium" class="modal" onclick="cerrarFuera(event, 'modalPremium')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="cerrarModal('modalPremium')" title="Cerrar">&times;</button>
+      <h2 class="modal-title">Planes AT&amp;T Premium</h2>
+      <img id="imgPremium" src="1.jpg" alt="Planes AT&T Premium" />
+      <div id="notePremium" class="info-note" style="display:none;">
+        Sube tu imagen <strong>1.jpg</strong> a la misma carpeta del repositorio en GitHub para mostrar la fotografía original.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Si la imagen local no existe aún en GitHub, genera un aviso visual limpio en SVG para no dejar el cuadro roto
+    function configurarRespaldo(imgId, noteId, titulo, subtitulo, archivoEsperado) {
+      const img = document.getElementById(imgId);
+      const note = document.getElementById(noteId);
+
+      img.onerror = function() {
+        img.onerror = null;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+          <rect width="800" height="450" rx="16" fill="#f4f8fb"/>
+          <rect x="20" y="20" width="760" height="410" rx="12" fill="none" stroke="#009fdb" stroke-width="3" stroke-dasharray="10 6"/>
+          <text x="400" y="170" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#009fdb" text-anchor="middle">${titulo}</text>
+          <text x="400" y="225" font-family="Arial, sans-serif" font-size="22" fill="#003366" text-anchor="middle">${subtitulo}</text>
+          <text x="400" y="285" font-family="Arial, sans-serif" font-size="18" fill="#555555" text-anchor="middle">Archivo esperado en GitHub: ${archivoEsperado}</text>
+        </svg>`;
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        note.style.display = "block";
+      };
+    }
+
+    configurarRespaldo(
+      "imgLite",
+      "noteLite",
+      "AT&T Lite",
+      "Plaza Gran Aria Irapuato",
+      "unnamed.jpg"
+    );
+
+    configurarRespaldo(
+      "imgPremium",
+      "notePremium",
+      "AT&T Premium",
+      "Plaza Gran Aria Irapuato",
+      "1.jpg"
+    );
+
+    function abrirModal(idModal) {
+      document.getElementById(idModal).style.display = "block";
+    }
+
+    function cerrarModal(idModal) {
+      document.getElementById(idModal).style.display = "none";
+    }
+
+    function cerrarFuera(event, idModal) {
+      if (event.target.id === idModal) {
+        cerrarModal(idModal);
+      }
+    }
+  </script>
+</body>
+</html>
